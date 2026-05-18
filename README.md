@@ -1,29 +1,29 @@
 # 🔐 Password Generator
 
-Простой и безопасный генератор паролей для командной строки, написанный на Rust.
+A simple and secure command-line password generator written in Rust.
 
-## ✨ Особенности
+## ✨ Features
 
-- 🎲 Генерация случайных паролей любой длины
-- 🔤 Поддержка строчных и заглавных букв
-- 🔢 Включение цифр
-- 💥 Опциональное использование специальных символов
-- ✅ Встроенная проверка надёжности пароля
-- 🚀 Высокая производительность благодаря Rust
-- 📦 Один исполняемый файл без зависимостей
+- 🎲 Generate random passwords of any length
+- 🔤 Support for uppercase and lowercase letters
+- 🔢 Include numbers
+- 💥 Optional use of special characters
+- ✅ Built-in password strength checking
+- 🚀 High performance thanks to Rust
+- 📦 Single executable with no dependencies
 
-## 📋 Требования
+## 📋 Requirements
 
-- Rust 1.70 или выше (только для сборки из исходников)
-- Или просто скачайте готовый исполняемый файл
+- Rust 1.70 or higher (for building from source only)
+- Or simply download the ready-made executable
 
-## 🚀 Установка
+## 🚀 Installation
 
-### Способ 1: Готовый бинарник
+### Method 1: Ready-to-use binary
 
-Скачайте исполняемый файл для вашей ОС из раздела [Releases](https://github.com/Pavstyuk/password-generator/releases)
+Download the executable for your OS from the [Releases](https://github.com/Pavstyuk/password-generator/releases) section
 
-### Способ 2: Сборка из исходников
+### Method 2: Building from source
 
 ```bash
 git clone https://github.com/Pavstyuk/password-generator.git
@@ -31,131 +31,130 @@ cd password_generator
 cargo build --release
 ```
 
-Исполняемый файл появится в `target/release/password_generator` (или `.exe` на Windows)
+The executable will appear in `target/release/password_generator` (or `.exe` on Windows)
 
-## 💻 Использование
+## 💻 Usage
 
-### Базовое использование
+### Basic Usage
 
 ```bash
-# Сгенерировать пароль длиной 12 символов (по умолчанию)
+# Generate a 12-character password (default)
 ./password_generator
 
-# Указать длину пароля
+# Specify the password length
 ./password_generator --length 20
 
-# Использовать специальные символы
+# Use special characters
 ./password_generator --special
 
-# Комбинация параметров
+# Parameter combination
 ./password_generator -l 16 -s
 ```
 
-### Параметры командной строки
+### Command Line Parameters
 
-| Параметр | Короткая форма | Описание | Значение по умолчанию |
-|----------|---------------|----------|----------------------|
-| `--length` | `-l` | Длина пароля | 12 |
-| `--special` | `-s` | Включить специальные символы | false |
-| `--help` | `-h` | Показать справку | - |
+| Parameter | Short Form | Description | Default Value |
+|----------|---------------|------------|-----------------------|
+| `--length` | `-l` | Password length | 12 |
+| `--special` | `-s` | Enable special characters | false |
+| `--help` | `-h` | Show help | - |
 
-### Примеры
+### Examples
 
 ```bash
-# Короткий пароль без спецсимволов
+# Short password without special characters
 ./password_generator -l 8
-# Пример вывода: kT9mN2pQ
+# Sample output: kT9mN2pQ
 
-# Длинный пароль со спецсимволами
+# Long password with special characters
 ./password_generator -l 32 -s
-# Пример вывода: gH7#mK2@qL9!nP4$rT5&yU8*vB3?xC6
+# Sample output: gH7#mK2@qL9!nP4$rT5&yU8*vB3?xC6
 
-# Получить справку
+# Get help
 ./password_generator --help
 ```
 
-### Зависимости
+### Dependencies
 
-- `clap` (4.4) — парсинг аргументов командной строки
-- `rand` (0.8) — генерация случайных чисел
+- `clap` (4.4) — parsing command line arguments
+- `rand` (0.8) — generating random numbers
 
-### Запуск в режиме разработки
+### Run in development mode
 
 ```bash
-# Без аргументов
+# Without arguments
 cargo run
 
-# С аргументами
+# With arguments
 cargo run -- -l 16 -s
 
-# Релизная сборка
+# Release build
 cargo build --release
 ```
 
-## 🎯 Примеры использования в скриптах
+## 🎯 Examples of use in scripts
 
-### Сохранение пароля в файл
+### Saving a password to a file
 
 ```bash
 ./password_generator -l 20 -s > my_password.txt
 ```
 
-### Генерация нескольких паролей
+### Generating multiple passwords
 
 ```bash
 for i in {1..5}; do
-    echo "Пароль $i: $(./password_generator -l 15 -s)"
+echo "Password $i: $(./password_generator -l 15 -s)"
 done
 ```
 
-### Использование в bash-скрипте
+### Usage in a bash script
 
 ```bash
 #!/bin/bash
 PASSWORD=$(./password_generator -l 24 -s)
-echo "Ваш новый пароль: $PASSWORD"
+echo "Your new password: $PASSWORD"
 ```
 
-## 🛡️ Безопасность
+## 🛡️ Security
 
-- ✅ Используется криптостойкий генератор случайных чисел (`rand::thread_rng`)
-- ✅ Принудительная проверка на наличие всех типов символов
-- ✅ Пароль не сохраняется в логах и истории команд
-- ✅ Программа не хранит и не передаёт сгенерированные пароли
+- ✅ A cryptographically strong random number generator is used (`rand::thread_rng`)
+- ✅ Forced checking for all character types
+- ✅ The password is not saved in logs or command history
+- ✅ The program does not store or transmit generated passwords
 
-### Рекомендации по использованию
+### Usage Recommendations
 
-- Для обычных сайтов используйте пароли длиной 12-16 символов
-- Для важных аккаунтов (email, банки) используйте 20+ символов
-- Всегда включайте специальные символы для максимальной надёжности
-- Не используйте один пароль для разных сервисов
+- For regular websites, use passwords 12-16 characters long
+- For important accounts (email, banks), use 20+ characters
+- Always include special characters for maximum security
+- Don't use the same password for multiple services
 
-## 🐛 Известные проблемы и решения
+## 🐛 Known Issues and Solutions
 
-### Проблема: "Permission denied" при запуске на Linux/Mac
+### Issue: "Permission denied" when running on Linux/Mac
 
-**Решение:** Добавьте права на выполнение
+**Solution:** Add execute permissions to
 ```bash
 chmod +x password_generator
 ```
 
-### Проблема: Ошибка при длине пароля менее 4 символов
+### Issue: Error if password length is less than 4 characters
 
-**Решение:** Программа выдаст ошибку, так как пароль должен быть минимум 4 символа
+**Solution:** The program will return an error because the password must be at least 4 characters
 ```bash
 ./password_generator -l 3
-# Ошибка: Длина пароля должна быть хотя бы 4 символа
+# Error: Password length must be at least 4 characters
 ```
 
-## 📊 Производительность
+## 📊 Performance
 
-| Длина пароля | Время генерации (debug) | Время генерации (release) |
+| Password Length | Generation Time (debug) | Generation Time (release) |
 |--------------|------------------------|---------------------------|
-| 12 символов  | ~50µs                  | ~5µs                      |
-| 100 символов | ~200µs                 | ~20µs                     |
-| 1000 символов| ~1.5ms                 | ~150µs                    |
+| 12 characters | ~50µs | ~5µs |
+| 100 characters | ~200µs | ~20µs |
+| 1000 characters | ~1.5ms | ~150µs |
 
+## 📝 License
 
-## 📝 Лицензия
-
-MIT License. Свободно используйте, модифицируйте и распространяйте.
+MIT License. Feel free to use, modify, and redistribute.
